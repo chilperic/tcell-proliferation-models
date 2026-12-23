@@ -45,7 +45,7 @@ normalize_smith_martin_params <- function(params) {
 #'   used in the exploratory thesis scripts, where `exp(-d_0 * delta)` is used
 #'   for all delayed terms. If `FALSE`, use `exp(-d_0 * delta)` for generation
 #'   zero and `exp(-d * delta)` for later generations, matching the model equations.
-#' @param history Pre-zero A-phase history: constant (legacy) or zero (synchronized initial cells).
+#' @param history What happened before time zero. `"zero"` (default): all cells start undivided and no division is under way. `"constant"`: the behaviour up to 0.2.0, for old thesis runs only; it lets cells divide that were never there, so generation zero can fall below zero.
 #' @param rtol Relative solver tolerance.
 #' @param atol Absolute solver tolerance.
 #' @return Numeric matrix with generation counts as columns.
@@ -54,7 +54,7 @@ simulate_smith_martin <- function(params,
                                   initial_cells = 50000,
                                   max_generation = 20,
                                   legacy_survival = FALSE,
-                                  history = c("constant", "zero"), rtol = 1e-8, atol = 1e-8) {
+                                  history = c("zero", "constant"), rtol = 1e-8, atol = 1e-8) {
   if (!requireNamespace("deSolve", quietly = TRUE)) {
     stop("Package `deSolve` is required for simulate_smith_martin().", call. = FALSE)
   }

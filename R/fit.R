@@ -31,6 +31,7 @@
 #' @param initial_cells Initial number of cells.
 #' @param max_generation Largest generation index.
 #' @param legacy_survival Passed to `simulate_smith_martin()`.
+#' @param history Passed to `simulate_smith_martin()`.
 #' @return A list containing best parameters, objective value, and all starts.
 fit_smith_martin <- function(observed,
                              times = NULL,
@@ -40,7 +41,9 @@ fit_smith_martin <- function(observed,
                              seed = NULL,
                              initial_cells = observed[1L, 1L],
                              max_generation = ncol(observed) - 1L,
-                             legacy_survival = FALSE) {
+                             legacy_survival = FALSE,
+                             history = c("zero", "constant")) {
+  history <- match.arg(history)
   observed <- as.matrix(observed)
   times <- .extract_model_times(observed, times)
 
@@ -61,7 +64,8 @@ fit_smith_martin <- function(observed,
         times = times,
         initial_cells = initial_cells,
         max_generation = max_generation,
-        legacy_survival = legacy_survival
+        legacy_survival = legacy_survival,
+        history = history
       ),
       error = function(e) NULL
     )

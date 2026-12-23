@@ -46,7 +46,7 @@
       "@type": "SoftwareSourceCode",
       "name": "T-cell proliferation models",
       "codeRepository": "https://github.com/chilperic/tcell-proliferation-models",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "programmingLanguage": "R",
       "author": {
         "@id": "#author"

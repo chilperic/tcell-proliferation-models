@@ -10,7 +10,7 @@ simulate_smith_martin(
   initial_cells = 50000,
   max_generation = 20,
   legacy_survival = FALSE,
-  history = c("constant", "zero"),
+  history = c("zero", "constant"),
   rtol = 1e-08,
   atol = 1e-08
 )
@@ -30,7 +30,7 @@ used in the exploratory thesis scripts, where \code{exp(-d_0 * delta)} is used
 for all delayed terms. If \code{FALSE}, use \code{exp(-d_0 * delta)} for generation
 zero and \code{exp(-d * delta)} for later generations, matching the model equations.}
 
-\item{history}{Pre-zero A-phase history: constant (legacy) or zero (synchronized initial cells).}
+\item{history}{What happened before time zero. \code{"zero"} (default): all cells start undivided and no division is under way. \code{"constant"}: the behaviour up to 0.2.0, for old thesis runs only; it lets cells divide that were never there, so generation zero can fall below zero.}
 
 \item{rtol}{Relative solver tolerance.}
 
