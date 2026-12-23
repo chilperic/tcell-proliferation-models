@@ -1,5 +1,9 @@
 # T-cell proliferation models for CFSE-like data
 
+<img src="docs/art/opening.png" width="100%" alt="T cells that divide. A lineage tree in which the dye halves at each division and some cells die, and the peaks of a brightness count, one per generation.">
+
+<sub>Drawing: a schematic of the counting method, not measured data.</sub>
+
 Research code from my Master's project at the African Institute for Mathematical Sciences (AIMS Ghana):
 
 > Chilperic Armel Foko Kuate. *Reverse-engineering of T cell proliferation dynamic*. AIMS Ghana, 2016.
