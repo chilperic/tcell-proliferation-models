@@ -231,8 +231,10 @@ Each row corresponds to a sampled time point. Each generation has two columns, s
 The Smith-Martin implementation uses the equation-consistent delayed survival convention by default. To reproduce the convention used in the exploratory thesis scripts, call:
 
 ```r
-simulate_smith_martin(params, legacy_survival = TRUE)
+simulate_smith_martin(params, legacy_survival = TRUE, history = "constant")
 ```
+
+Since 0.3.0 the model starts with `history = "zero"`: all cells are undivided at time zero and no division is under way. Up to 0.2.0 it started with `"constant"`, which lets cells divide that were never there; the number of undivided cells could then fall below zero. Fits made with the old start should be repeated. See [what changed](docs/MIGRATION-0.3.md).
 
 This distinction is kept explicit because it affects the scientific interpretation of the model.
 

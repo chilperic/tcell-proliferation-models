@@ -13,7 +13,8 @@ fit_smith_martin(
   seed = NULL,
   initial_cells = observed[1L, 1L],
   max_generation = ncol(observed) - 1L,
-  legacy_survival = FALSE
+  legacy_survival = FALSE,
+  history = c("zero", "constant")
 )
 }
 \arguments{
@@ -35,6 +36,8 @@ names are used.}
 \item{max_generation}{Largest generation index.}
 
 \item{legacy_survival}{Passed to \code{simulate_smith_martin()}.}
+
+\item{history}{Passed to \code{simulate_smith_martin()}.}
 }
 \value{
 A list containing best parameters, objective value, and all starts.
